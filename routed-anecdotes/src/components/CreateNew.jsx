@@ -3,8 +3,8 @@ import { useNavigate } from "react-router"
 
 const CreateNew = ({ addAnecdote }) => {
   const content = useField('text') //default is text
-  const author = useField()
-  const info = useField()
+  const author = useField('text')
+  const info = useField('text')
   const navigate = useNavigate()
 
   const handleSubmit = (e) => {
@@ -13,23 +13,34 @@ const CreateNew = ({ addAnecdote }) => {
     navigate("/")
   }
 
+  const {reset: contentReset, ...inputContent} = content
+  const {reset: authorReset, ...inputAuthor} = author
+  const {reset: infoReset, ...inputInfo } = info
+
+  const handleReset = () => {
+    contentReset()
+    authorReset()
+    infoReset()
+  }
+
   return (
     <div>
       <h2>create a new anecdote</h2>
       <form onSubmit={handleSubmit}>
         <div>
           content
-          <input {...content}/>
+          <input {...inputContent}/>
         </div>
         <div>
           author
-          <input {...author}/>
+          <input {...inputAuthor}/>
         </div>
         <div>
           url for more info
-          <input {...info}/>
+          <input {...inputInfo}/>
         </div>
         <button>create</button>
+        <button type='button' onClick={handleReset}>reset</button>
       </form>
     </div>
   )
